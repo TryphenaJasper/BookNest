@@ -285,3 +285,94 @@ searchInput.addEventListener("input", function() {
 function normalizeText(text) {
     return text.toLowerCase().replace(/[ .]/g, "");
 }
+
+
+// Load previously saved book availability
+const savedAvailability = JSON.parse(
+    localStorage.getItem("bookAvailability")
+);
+
+// Restore availability when the website opens
+if (savedAvailability !== null) {
+
+    books.forEach(function(book) {
+
+        if (savedAvailability[book.id] !== undefined) {
+            book.available = savedAvailability[book.id];
+        }
+
+    });
+
+}
+
+// Load previously saved reservations
+let reservations = JSON.parse(
+    localStorage.getItem("reservations")
+) || [];
+
+function saveBookAvailability() {
+
+    const availabilityData = {};
+
+    books.forEach(function(book) {
+        availabilityData[book.id] = book.available;
+    });
+
+    localStorage.setItem(
+        "bookAvailability",
+        JSON.stringify(availabilityData)
+    );
+}
+
+
+function saveReservations() {
+
+    localStorage.setItem(
+        "reservations",
+        JSON.stringify(reservations)
+    );
+
+}
+
+function reserveBook(bookId) {
+
+    // Find the requested book
+    const book = books.find(function(book) {
+        return book.id === bookId;
+    });
+
+    // Check whether the book exists
+    if (book === undefined) {
+        alert("Book not found!");
+        return;
+    }
+
+    // Check whether the book is available
+    if (!checkAvailability(bookId)) {
+        alert("Sorry! This book is unavailable.");
+        return;
+    }
+
+    // Create a reservation record
+    const reservation = {
+        reservationId: Date.now(),
+        bookId: book.id,
+        reservationDate: new Date().toLocaleDateString(),
+        status: "Active"
+    };
+
+    // Add reservation to the array
+    reservations.push(reservation);
+
+    // Update book availability
+    book.available = false;
+
+    // Save both changes
+    saveBookAvailability();
+    saveReservations();
+
+    // Refresh the displayed books
+    displayBooks(books);
+
+    alert("Book reserved successfully!");
+}
