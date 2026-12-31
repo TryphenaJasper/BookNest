@@ -4,43 +4,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookNest | Your Digital Library</title>
+    <title>BookNest | Discover Your Next Read</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header>
-        <h1>BookNest 📚</h1>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#books">Explore Books</a>
-            <a href="#reservations">My Reservations</a>
-        </nav>
-    </header>
+    <div class="app">
 
-    <main id="home">
-        <section class="hero">
-            <h2>Find Your Next Favourite Book</h2>
-            <p>Discover stories, explore knowledge and reserve your next read.</p>
-        </section>
+        <header class="topbar">
+            <h1 class="logo">BOOKNEST</h1>
 
-        <section id="books">
-            <h2>Explore Our Collection</h2>
+            <nav class="main-nav">
+                <a href="#" class="active">Literature</a>
+                <a href="#">Science</a>
+                <a href="#">Business</a>
+                <a href="#">History</a>
+            </nav>
 
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search by book title or author..."
-            >
+            <div class="profile">
+                <span class="notification">♧</span>
+                <span class="avatar">N</span>
+                <div>
+                    <strong>Book Lover</strong>
+                    <small>Welcome back!</small>
+                </div>
+            </div>
+        </header>
 
-            <div id="bookList" class="book-list"></div>
-        </section>
+        <div class="search-bar">
+            <input type="text" id="searchInput"
+                placeholder="⌕  Which book were you looking for?">
+            <select>
+                <option>All Categories</option>
+                <option>Literature</option>
+                <option>Science</option>
+                <option>History</option>
+            </select>
+            <select>
+                <option>All Years</option>
+                <option>2025</option>
+                <option>2024</option>
+            </select>
+        </div>
 
-        <section id="reservations">
-            <h2>My Reservations</h2>
-            <div id="reservationList"></div>
-        </section>
-    </main>
+        <main class="dashboard">
+
+            <aside class="sidebar">
+                <a href="#" class="selected">⌂</a>
+                <a href="#">◎</a>
+                <a href="#">▦</a>
+                <a href="#">♧</a>
+                <a href="#">♡</a>
+                <a href="#">⚙</a>
+            </aside>
+
+            <section class="main-content">
+
+                <div class="featured-layout">
+
+                    <div class="featured-book">
+                        <div class="featured-cover">
+                            <span>BOOK<br>OF THE<br>MONTH</span>
+                        </div>
+
+                        <div class="featured-info">
+                            <span class="tag">TRENDING NOW</span>
+                            <p class="category">Novel · Science Fiction</p>
+                            <h2>Dune</h2>
+                            <p class="author">Frank Herbert</p>
+                            <p class="description">
+                                A journey through power, politics,
+                                ecology and human nature.
+                            </p>
+                            <button class="primary-btn">Explore Book</button>
+                        </div>
+                    </div>
+
+                    <aside class="trending-panel">
+                        <h3>Trending Books</h3>
+                        
+                        <div class="trending-cover">
+                            <span class="cover-title">THE</span>
+                            <span class="cover-title">PSYCHOLOGY</span>
+                            <span class="cover-title">OF MONEY</span>
+                        </div>
+                        <p>Morgan Housel</p>
+                        <span class="dots">● ● ● ● ●</span>
+                    </aside>
+
+                </div>
+
+                <section class="discover-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Discover</h2>
+                            <p>Find your next favourite read.</p>
+                        </div>
+                        <span class="arrows">‹ &nbsp; ›</span>
+                    </div>
+
+                    <div class="book-list" id="bookList">
+
+                        <article class="book-card">
+                            <div class="book-cover cover-one">
+                                <span>HARRY<br>POTTER</span>
+                            </div>
+                            <div class="book-details">
+                                <h3>Harry Potter</h3>
+                                <p>J.K. Rowling</p>
+                                <button>Discover</button>
+                            </div>
+                        </article>
+
+                        <article class="book-card">
+                            <div class="book-cover cover-two">
+                                <span>THE<br>RICHEST<br>MAN IN<br>BABYLON</span>
+                            </div>
+                            <div class="book-details">
+                                <h3>The Richest Man in Babylon</h3>
+                                <p>George S. Clason</p>
+                                <button>Discover</button>
+                            </div>
+                        </article>
+
+                        <article class="book-card">
+                            <div class="book-cover cover-three">
+                                <span>STEPHEN<br>KING</span>
+                            </div>
+                            <div class="book-details">
+                                <h3>The Shining</h3>
+                                <p>Stephen King</p>
+                                <button>Discover</button>
+                            </div>
+                        </article>
+
+                        <article class="book-card">
+                            <div class="book-cover cover-four">
+                                <span>1984</span>
+                            </div>
+                            <div class="book-details">
+                                <h3>1984</h3>
+                                <p>George Orwell</p>
+                                <button>Discover</button>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+            </section>
+
+            <aside class="listening-panel">
+                <h3>Listen to Books</h3>
+
+                <div class="audio-card">
+                    <div class="mini-cover">READ<br>PEOPLE</div>
+                    <div>
+                        <strong>Read People Like a Book</strong>
+                        <p>Patrick King</p>
+                    </div>
+                    <span>▶</span>
+                </div>
+
+                <div class="audio-card">
+                    <div class="mini-cover">THE<br>OUTSIDER</div>
+                    <div>
+                        <strong>The Outsider</strong>
+                        <p>Stephen King</p>
+                    </div>
+                    <span>▶</span>
+                </div>
+
+                <div class="audio-card">
+                    <div class="mini-cover">MIDNIGHT</div>
+                    <div>
+                        <strong>The Midnight Library</strong>
+                        <p>Matt Haig</p>
+                    </div>
+                    <span>▶</span>
+                </div>
+            </aside>
+
+        </main>
+
+    </div>
 
     <script src="script.js"></script>
 </body>
