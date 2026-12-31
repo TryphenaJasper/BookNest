@@ -507,3 +507,37 @@ body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* RESERVATIONS PAGE */
+
+.reservations-page {
+    margin-top: 35px;
+    min-height: 650px;
+}
+
+.reservations-page .section-heading {
+    margin-bottom: 25px;
+}
+
+.reservations-page .section-heading h2 {
+    font-size: 25px;
+}
+
+.reservations-page .book-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* RESPONSIVE RESERVATIONS */
+
+@media (max-width: 1000px) {
+    .reservations-page .book-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .reservations-page .book-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

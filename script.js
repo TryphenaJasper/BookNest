@@ -234,6 +234,10 @@ const bookList = document.getElementById("bookList");
 //DISPLAY BOOKS
 
 function displayBooks(bookArray) {
+    if (bookList === null) {
+        return;
+    }
+
     bookList.innerHTML = "";
 
     bookArray.forEach(function(book) {
@@ -259,29 +263,35 @@ function displayBooks(bookArray) {
     });
 }
 
-displayBooks(books);
+if (bookList !== null) {
+    displayBooks(books);
+}
 
 //SEARCH BOOKS
 
 const searchInput = document.getElementById("searchInput");
 
-searchInput.addEventListener("input", function() {
+if (searchInput !== null) {
 
-    const searchText = normalizeText(searchInput.value);
+    searchInput.addEventListener("input", function() {
 
-    const filteredBooks = books.filter(function(book) {
+        const searchText = normalizeText(searchInput.value);
 
-        const title = normalizeText(book.title);
-        const author = normalizeText(book.author);
+        const filteredBooks = books.filter(function(book) {
 
-        return title.includes(searchText) ||
-               author.includes(searchText);
+            const title = normalizeText(book.title);
+            const author = normalizeText(book.author);
+
+            return title.includes(searchText) ||
+                   author.includes(searchText);
+
+        });
+
+        displayBooks(filteredBooks);
 
     });
 
-    displayBooks(filteredBooks);
-
-});
+}
 function normalizeText(text) {
     return text.toLowerCase().replace(/[ .]/g, "");
 }
@@ -375,4 +385,137 @@ function reserveBook(bookId) {
     displayBooks(books);
 
     alert("Book reserved successfully!");
+}
+
+function getReservations() {
+
+    return reservations;
+
+}
+
+function getReservationById(reservationId) {
+
+    const reservation = reservations.find(function(reservation) {
+        return reservation.reservationId === reservationId;
+    });
+
+    if (reservation === undefined) {
+        return null;
+    }
+
+    return reservation;
+}
+
+
+function cancelReservation(reservationId) {
+
+    // Find the reservation
+    const reservation = getReservationById(reservationId);
+
+    if (reservation === null) {
+        alert("Reservation not found!");
+        return;
+    }
+
+    // Find the corresponding book
+    const book = books.find(function(book) {
+        return book.id === reservation.bookId;
+    });
+
+    if (book === undefined) {
+        alert("Book not found!");
+        return;
+    }
+
+    // Remove the reservation from the array
+    reservations = reservations.filter(function(reservation) {
+        return reservation.reservationId !== reservationId;
+    });
+
+    // Make the book available again
+    book.available = true;
+
+    // Save updated data
+    saveReservations();
+    saveBookAvailability();
+
+    // Refresh the displayed books
+    displayBooks(books);
+    displayReservations();
+
+    alert("Reservation cancelled successfully!");
+}
+
+
+console.log("All reservations:", getReservations());
+
+console.log(
+    "First reservation:",
+    getReservationById(reservations[0].reservationId)
+);
+
+function getReservationStatus(bookId) {
+
+    const reservation = reservations.find(function(reservation) {
+        return reservation.bookId === bookId;
+    });
+
+    if (reservation === undefined) {
+        return "Not Reserved";
+    }
+
+    return "Reserved";
+}
+
+function displayReservations() {
+
+    const reservationList = document.getElementById("reservationList");
+
+    if (reservationList === null) {
+        return;
+    }
+
+    reservationList.innerHTML = "";
+
+    if (reservations.length === 0) {
+        reservationList.innerHTML = "<p>You haven't reserved any books yet.</p>";
+        return;
+    }
+
+    reservations.forEach(function(reservation) {
+
+        const book = books.find(function(book) {
+            return book.id === reservation.bookId;
+        });
+
+        if (book === undefined) {
+            return;
+        }
+
+        const card = document.createElement("article");
+
+        card.className = "book-card";
+
+        card.innerHTML = `
+            <div class="book-cover ${book.coverClass}">
+                <span>${book.title}</span>
+            </div>
+
+            <div class="book-details">
+                <h3>${book.title}</h3>
+                <p>${book.author}</p>
+                <p>Reserved on: ${reservation.reservationDate}</p>
+
+                <button onclick="cancelReservation(${reservation.reservationId})">
+                    Cancel Reservation
+                </button>
+            </div>
+        `;
+
+        reservationList.appendChild(card);
+
+    });
+}
+if (document.getElementById("reservationList") !== null) {
+    displayReservations();
 }
